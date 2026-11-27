@@ -11,7 +11,6 @@
 <meta name="theme-color" content="#060912">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060912'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2322D3EE'%3EAH%3C/text%3E%3C/svg%3E">
 
-
 <script src="assets/three.min.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,7 +267,7 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
 .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px) scale(1.04);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
 /* certs */
-.cimg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cimg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .cimg{display:flex;flex-direction:column;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:all .4s cubic-bezier(.2,.8,.2,1);color:var(--txt)}
 .cimg:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--txt)}
 .cimg-media{position:relative;overflow:hidden;background:#fff;aspect-ratio:1.43}
@@ -280,7 +279,7 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
 .cert-t{font-size:18px;font-weight:600;line-height:1.4;margin:0}
 .cert-d{font-size:14px;color:var(--mut);line-height:1.6;margin:0}
 .cert-m{font-size:13px;color:var(--accent)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
 .cert{padding:26px;border-radius:20px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);display:flex;gap:18px;align-items:flex-start;transition:all .35s ease;position:relative;overflow:hidden}
 .cert::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.06),transparent);transform:skewX(-20deg);transition:left .7s ease}
 .cert:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
@@ -1115,32 +1114,24 @@ body{background:#04060C}
         <p class="sec-sub">Certificates from Egypt's national tech programs and from NVIDIA and Huawei training. Open any card to see the full certificate.</p>
       </div>
       <div class="cimg-grid">
-        <a class="cimg rv" href="assets/cert-huawei-ai.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-huawei-ai.webp" alt="NTI and Huawei Egyptian Talent Academy certificate in Artificial Intelligence"></div>
-          <div class="cimg-body">
-            <h3 class="cert-t disp">Artificial Intelligence</h3>
-            <p class="cert-d">NTI/Huawei Egyptian Talent Academy, AI track: 80 hours of machine learning, deep learning and neural networks, completed with a 91.5% score.</p>
-            <div class="cert-m mono">NTI × Huawei · Aug 2026</div>
-          </div>
-        </a>
-        <a class="cimg rv" href="assets/cert-huawei-ai.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-huawei-ai.webp" alt="DEPI certificate of achievement, Android Mobile App Developer"></div>
+        <a class="cimg rv" href="assets/cert-depi.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-depi.webp" alt="DEPI certificate of achievement, Android Mobile App Developer"></div>
           <div class="cimg-body">
             <h3 class="cert-t disp">Mobile Application Development</h3>
             <p class="cert-d">Digital Egypt Pioneers Program, Android Mobile App Developer track, sponsored by Egypt's Ministry of Communications and IT.</p>
             <div class="cert-m mono">DEPI · Sep 2026</div>
           </div>
         </a>
-        <a class="cimg rv" href="assets/cert-depi.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-depi.webp" alt="NTI Cybersecurity Academy certificate, Network Security"></div>
+        <a class="cimg rv" href="assets/cert-nti-cyber.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-nti-cyber.webp" alt="NTI Cybersecurity Academy certificate, Network Security"></div>
           <div class="cimg-body">
             <h3 class="cert-t disp">Cybersecurity Academy</h3>
             <p class="cert-d">Network Security, undergraduate level: 60 technical hours and 12 freelance hours, with Fortinet and Cisco as technology partners.</p>
             <div class="cert-m mono">NTI · Sep 2026</div>
           </div>
         </a>
-        <a class="cimg rv" href="assets/cert-nti-cyber.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-nti-cyber.webp" alt="NTI and ITIDA certificate of training in Data Analytics"></div>
+        <a class="cimg rv" href="assets/cert-nti-data.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-nti-data.webp" alt="NTI and ITIDA certificate of training in Data Analytics"></div>
           <div class="cimg-body">
             <h3 class="cert-t disp">Data Analytics</h3>
             <p class="cert-d">120-hour summer training with NTI and ITIDA (90 technical + 30 freelancing hours), completed with a 90.5% score.</p>
@@ -1155,6 +1146,15 @@ body{background:#04060C}
             <h3 class="cert-t disp">Generative AI &amp; Advanced LLM (NVIDIA DLI)</h3>
             <p class="cert-d">135 hours of NVIDIA Deep Learning Institute training on generative AI, LLMs and retrieval-augmented generation.</p>
             <div class="cert-m mono">ITI · 2025–2026</div>
+          </div>
+        </div>
+        <div class="cert rv">
+          <span class="cert-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <h3 class="cert-t disp">Artificial Intelligence</h3>
+            <p class="cert-d">Machine learning, deep learning and neural networks, with hands-on classification models in Python.</p>
+            <div class="cert-m mono">Huawei · Sep 2026</div>
+            <a class="cert-m mono" href="assets/cert-huawei-ai.webp" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">View certificate ↗</a>
           </div>
         </div>
       </div>

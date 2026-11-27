@@ -12,6 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060912'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2322D3EE'%3EAH%3C/text%3E%3C/svg%3E">
 
 
+<script src="assets/three.min.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
@@ -501,6 +503,7 @@ body{background:#04060C}
 <div class="pf {{curClass}}" style="--accent: {{accent}};" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
 
   <canvas class="gl" ref="{{glRef}}" aria-hidden="true"></canvas>
+  <canvas class="gl" ref="{{gl3Ref}}" aria-hidden="true"></canvas>
   <div class="chap mono" aria-hidden="true"><span class="chap-n">{{chapN}}</span><span class="chap-t">{{chapT}}</span></div>
   <div class="bot" ref="{{botRef}}">
     <div class="{{bubbleCls}}" aria-live="polite"><span class="bb-name">Abdelrahman</span><span class="bb-text">{{botText}}</span><i class="bb-d1"></i><i class="bb-d2"></i><i class="bb-d3"></i></div>
@@ -1120,24 +1123,24 @@ body{background:#04060C}
             <div class="cert-m mono">NTI × Huawei · Aug 2026</div>
           </div>
         </a>
-        <a class="cimg rv" href="assets/cert-depi.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-depi.webp" alt="DEPI certificate of achievement, Android Mobile App Developer"></div>
+        <a class="cimg rv" href="assets/cert-huawei-ai.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-huawei-ai.webp" alt="DEPI certificate of achievement, Android Mobile App Developer"></div>
           <div class="cimg-body">
             <h3 class="cert-t disp">Mobile Application Development</h3>
             <p class="cert-d">Digital Egypt Pioneers Program, Android Mobile App Developer track, sponsored by Egypt's Ministry of Communications and IT.</p>
             <div class="cert-m mono">DEPI · Sep 2026</div>
           </div>
         </a>
-        <a class="cimg rv" href="assets/cert-nti-cyber.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-nti-cyber.webp" alt="NTI Cybersecurity Academy certificate, Network Security"></div>
+        <a class="cimg rv" href="assets/cert-depi.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-depi.webp" alt="NTI Cybersecurity Academy certificate, Network Security"></div>
           <div class="cimg-body">
             <h3 class="cert-t disp">Cybersecurity Academy</h3>
             <p class="cert-d">Network Security, undergraduate level: 60 technical hours and 12 freelance hours, with Fortinet and Cisco as technology partners.</p>
             <div class="cert-m mono">NTI · Sep 2026</div>
           </div>
         </a>
-        <a class="cimg rv" href="assets/cert-nti-data.webp" target="_blank" rel="noopener">
-          <div class="cimg-media"><img src="assets/cert-nti-data.webp" alt="NTI and ITIDA certificate of training in Data Analytics"></div>
+        <a class="cimg rv" href="assets/cert-nti-cyber.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-nti-cyber.webp" alt="NTI and ITIDA certificate of training in Data Analytics"></div>
           <div class="cimg-body">
             <h3 class="cert-t disp">Data Analytics</h3>
             <p class="cert-d">120-hour summer training with NTI and ITIDA (90 technical + 30 freelancing hours), completed with a 90.5% score.</p>
@@ -1320,6 +1323,7 @@ class Component extends DCLogic {
     this._raf = requestAnimationFrame(loop);
     this._initBot();
     this._initGL();
+    this._initGL3();
     this._initFx();
   }
 
@@ -1466,10 +1470,122 @@ class Component extends DCLogic {
     this._fxIo = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && !e.target.__scr) { e.target.__scr = 1; this._fxIo.unobserve(e.target); if (!e.target.children.length) run(e.target); } }); }, { threshold: 0.4 });
     root.querySelectorAll('.sec-title,.tl-role,.ctitle,.wk-title').forEach((el) => this._fxIo.observe(el));
   }
+  _initGL3() {
+    const T = window.THREE, cv = this._gl3;
+    if (!T || !cv || window.innerHeight > 2600) return;
+    const mobile = window.innerWidth < 760;
+    const N = mobile ? 4200 : 9000;
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    cam.position.set(0, 0, 7.2);
+    const R = Math.random;
+    const shapes = { A: new Float32Array(N * 3), B: new Float32Array(N * 3), C: new Float32Array(N * 3), D: new Float32Array(N * 3) };
+    // A: AI core sphere
+    for (let i = 0; i < N; i++) {
+      let x, y, z;
+      if (i < N * 0.72) {
+        const k = i + 0.5, phi = Math.acos(1 - 2 * k / (N * 0.72)), th = Math.PI * (1 + Math.sqrt(5)) * k;
+        const r = 1.85 + 0.08 * Math.sin(phi * 9) * Math.cos(th * 3);
+        x = r * Math.cos(th) * Math.sin(phi); y = r * Math.sin(th) * Math.sin(phi); z = r * Math.cos(phi);
+      } else {
+        const r = 0.75 * Math.pow(R(), 0.5), u = R() * 2 - 1, t = R() * 6.283;
+        x = r * Math.sqrt(1 - u * u) * Math.cos(t); y = r * Math.sqrt(1 - u * u) * Math.sin(t); z = r * u;
+      }
+      shapes.A.set([x, y, z], i * 3);
+    }
+    // B: smartphone
+    const W = 1.75, H = 3.55, rr = 0.3;
+    const rect = (w, h, rad) => { const p = R() * (2 * (w + h)); let x, y;
+      if (p < w) { x = -w / 2 + p; y = h / 2; } else if (p < w + h) { x = w / 2; y = h / 2 - (p - w); } else if (p < 2 * w + h) { x = w / 2 - (p - w - h); y = -h / 2; } else { x = -w / 2; y = -h / 2 + (p - 2 * w - h); }
+      const cx = Math.max(-w / 2 + rad, Math.min(w / 2 - rad, x)), cy = Math.max(-h / 2 + rad, Math.min(h / 2 - rad, y)); const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+      if (d > rad) { x = cx + dx / d * rad; y = cy + dy / d * rad; } return [x, y]; };
+    for (let i = 0; i < N; i++) {
+      const q = R(); let x, y, z = (R() - 0.5) * 0.06;
+      if (q < 0.34) { [x, y] = rect(W, H, rr); z += (R() < 0.5 ? 0.07 : -0.07); }
+      else if (q < 0.44) { [x, y] = rect(W - 0.16, H - 0.16, rr - 0.08); }
+      else if (q < 0.48) { [x, y] = rect(0.46, 0.12, 0.06); y += H / 2 - 0.2; }
+      else if (q < 0.56) { x = -W / 2 + 0.22 + R() * 0.7; y = H / 2 - 0.55 + (R() - 0.5) * 0.05; }
+      else if (q < 0.9) { const row = Math.floor(R() * 3); [x, y] = rect(W - 0.5, 0.62, 0.1); y += 0.75 - row * 0.85; }
+      else { const k = Math.floor(R() * 4); x = -0.6 + k * 0.4 + (R() - 0.5) * 0.1; y = -H / 2 + 0.32 + (R() - 0.5) * 0.1; }
+      shapes.B.set([x, y, z], i * 3);
+    }
+    // C: neural network
+    const layers = [[-2.6, 5], [-0.9, 7], [0.9, 7], [2.6, 4]], nodes = layers.map(([lx, n]) => Array.from({ length: n }, (_, j) => [lx, (j - (n - 1) / 2) * 0.62, (R() - 0.5) * 0.6]));
+    for (let i = 0; i < N; i++) {
+      let x, y, z;
+      if (R() < 0.32) { const L = nodes[Math.floor(R() * 4)], nd = L[Math.floor(R() * L.length)], r = 0.1 * Math.cbrt(R()), u = R() * 2 - 1, t = R() * 6.283;
+        x = nd[0] + r * Math.sqrt(1 - u * u) * Math.cos(t); y = nd[1] + r * Math.sqrt(1 - u * u) * Math.sin(t); z = nd[2] + r * u; }
+      else { const li = Math.floor(R() * 3), a = nodes[li][Math.floor(R() * nodes[li].length)], b = nodes[li + 1][Math.floor(R() * nodes[li + 1].length)], t = R();
+        x = a[0] + (b[0] - a[0]) * t; y = a[1] + (b[1] - a[1]) * t; z = a[2] + (b[2] - a[2]) * t; }
+      shapes.C.set([x, y, z], i * 3);
+    }
+    // D: galaxy
+    for (let i = 0; i < N; i++) {
+      const r = 2.9 * Math.pow(R(), 0.65), arm = Math.floor(R() * 3), ang = r * 1.9 + arm * 2.094 + (R() - 0.5) * 0.5 / (r + 0.3);
+      let x = r * Math.cos(ang), z = r * Math.sin(ang), y = (R() - 0.5) * 0.22 * (1.2 - r / 2.9);
+      const ca = Math.cos(-1.05), sa = Math.sin(-1.05); const y2 = y * ca - z * sa, z2 = y * sa + z * ca;
+      shapes.D.set([x, y2, z2], i * 3);
+    }
+    const cur = new Float32Array(N * 3), rnd = new Float32Array(N), spd = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const r = 9 + R() * 6, u = R() * 2 - 1, t = R() * 6.283; cur.set([r * Math.sqrt(1 - u * u) * Math.cos(t), r * Math.sqrt(1 - u * u) * Math.sin(t), r * u], i * 3); rnd[i] = R(); spd[i] = 0.025 + 0.045 * R(); }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(cur, 3));
+    geo.setAttribute('aRand', new T.BufferAttribute(rnd, 1));
+    const acc = new T.Color(this.props.accent ?? '#22D3EE');
+    const mat = new T.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uSize: { value: mobile ? 36 : 46 }, uPR: { value: renderer.getPixelRatio() }, uMouse: { value: new T.Vector3(99, 99, 0) }, uC1: { value: acc }, uC2: { value: new T.Color('#8B5CF6') }, uOpacity: { value: 0 } },
+      vertexShader: 'attribute float aRand;uniform float uTime,uSize,uPR;uniform vec3 uMouse;varying float vMix;varying float vA;void main(){vec3 p=position;float t=uTime*.6+aRand*6.2831;p+=.03*vec3(sin(t+p.y*3.),cos(t*1.1+p.x*3.),sin(t*.9+p.z*3.));vec4 wp=modelMatrix*vec4(p,1.);vec2 d=wp.xy-uMouse.xy;float dist=length(d);float f=smoothstep(1.1,0.,dist);wp.xy+=normalize(d+1e-4)*f*.55;wp.z+=f*.6;vec4 mv=viewMatrix*wp;gl_Position=projectionMatrix*mv;gl_PointSize=uSize*uPR*(.35+aRand*.75)/-mv.z;vMix=clamp((wp.x-wp.y)*.22+.5,0.,1.);vA=.45+.55*sin(t*1.7)*sin(t*1.7);}',
+      fragmentShader: 'uniform vec3 uC1,uC2;uniform float uOpacity;varying float vMix;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=pow(smoothstep(.5,0.,d),1.6);vec3 col=mix(uC1,uC2,vMix)+vec3(.15)*smoothstep(.15,0.,d);gl_FragColor=vec4(col,a*vA*uOpacity);}'
+    });
+    const pts = new T.Points(geo, mat);
+    const grp = new T.Group(); grp.add(pts); scene.add(grp);
+    const secs = [['top', 'A', '01', 'Intro'], ['about', 'C', '02', 'About'], ['experience', 'C', '03', 'Experience'], ['wakel', 'B', '04', 'Wakel'], ['projects', 'D', '05', 'Projects'], ['skills', 'C', '06', 'Skills'], ['certifications', 'D', '07', 'Certificates'], ['contact', 'A', '08', 'Contact']];
+    const mw = new T.Vector3(99, 99, 0), v = new T.Vector3();
+    let tgt = shapes.A, key = 'top', ox = 0, op = 0, lastY = window.scrollY, vel = 0;
+    const onResize = () => { renderer.setSize(window.innerWidth, window.innerHeight, false); cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); };
+    window.addEventListener('resize', onResize);
+    const clock = new T.Clock();
+    const frame = () => {
+      if (!this._alive) return;
+      const t = clock.getElapsedTime();
+      let act = secs[0];
+      for (const s of secs) { const el = document.getElementById(s[0]); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.55) act = s; }
+      if (act[0] !== key) { key = act[0]; tgt = shapes[act[1]];  }
+      const wide = window.innerWidth > 1100;
+      const txo = key === 'top' ? (wide ? 2.3 : 0) : key === 'wakel' ? (wide ? 2.6 : 0) : key === 'contact' ? (wide ? 2.4 : 0) : 0;
+      const top = key === 'top' ? 1 : key === 'contact' ? 0.8 : key === 'wakel' ? 0.55 : 0.38;
+      ox += (txo - ox) * 0.04; op += (top - op) * (t < 1.5 ? 0.02 : 0.05);
+      const p = geo.attributes.position.array;
+      for (let i = 0; i < N * 3; i++) { const k = spd[(i / 3) | 0]; p[i] += (tgt[i] - p[i]) * k; }
+      geo.attributes.position.needsUpdate = true;
+      const mx = this._nx || 0, my = this._ny || 0;
+      const y = window.scrollY; vel += ((y - lastY) - vel) * 0.1; lastY = y;
+      grp.position.x = ox;
+      const mode = tgt === shapes.A ? 'A' : tgt === shapes.B ? 'B' : tgt === shapes.C ? 'C' : 'D';
+      if (mode === 'A' || mode === 'D') { grp.rotation.y += 0.0022 + Math.max(-0.03, Math.min(0.03, vel * 0.0006)); }
+      else { const ty = Math.sin(t * 0.35) * (mode === 'B' ? 0.35 : 0.45) + mx * 0.2; let d = ty - grp.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); grp.rotation.y += d * 0.05; }
+            grp.rotation.x += ((key === 'projects' || key === 'certifications' ? 0.15 : 0) + my * 0.25 - grp.rotation.x) * 0.05;
+      cam.position.x += (mx * 0.4 - cam.position.x) * 0.04; cam.position.y += (-my * 0.3 - cam.position.y) * 0.04; cam.lookAt(0, 0, 0);
+      if (this._hasMouse) { v.set(mx, -my, 0.5).unproject(cam); v.sub(cam.position).normalize(); const dd = -cam.position.z / v.z; mw.copy(cam.position).add(v.multiplyScalar(dd)); } else mw.set(99, 99, 0);
+      mat.uniforms.uMouse.value.lerp(mw, 0.2);
+      mat.uniforms.uTime.value = t; mat.uniforms.uOpacity.value = op;
+      const a = this.props.accent ?? '#22D3EE'; if (a !== this._lastAcc) { this._lastAcc = a; mat.uniforms.uC1.value.set(a); }
+      renderer.render(scene, cam);
+      this._gl3Raf = requestAnimationFrame(frame);
+    };
+    this._gl3Raf = requestAnimationFrame(frame);
+    this._gl3Cleanup = () => { window.removeEventListener('resize', onResize); cancelAnimationFrame(this._gl3Raf); geo.dispose(); mat.dispose(); renderer.dispose(); };
+  }
   componentWillUnmount() {
     clearInterval(this._botTypeI); clearTimeout(this._botHideT); clearTimeout(this._botJumpT);
     if (this._fxIo) this._fxIo.disconnect();
     if (this._glCleanup) this._glCleanup();
+    if (this._gl3Cleanup) this._gl3Cleanup();
     this._alive = false;
     clearTimeout(this._typeT); clearTimeout(this._termT);
     cancelAnimationFrame(this._raf);
@@ -1528,6 +1644,7 @@ class Component extends DCLogic {
         pin2: (el) => { this._pin2 = el; },
         track2: (el) => { this._track2 = el; },
         gl: (el) => { this._gl = el; },
+        gl3: (el) => { this._gl3 = el; },
         bot: (el) => { this._bot = el; },
         botFlip: (el) => { this._botFlip = el; },
         botClick: () => { if (this._botClick) this._botClick(); },
@@ -1574,7 +1691,7 @@ class Component extends DCLogic {
       botRef: r.bot, botFlipRef: r.botFlip, botClick: r.botClick, botText: s.botText || '',
       bubbleCls: 'bot-bubble' + (s.botShow ? ' show' : '') + (s.botRight ? ' right' : ''),
       botCls: 'bot-body ' + (s.botDance ? 'dance' : (s.botMode || 'idle')) + (s.botJump ? ' jump' : ''),
-      glRef: r.gl, chapN: s.chapN || '01', chapT: s.chapT || 'Intro',
+      gl3Ref: r.gl3, glRef: r.gl, chapN: s.chapN || '01', chapT: s.chapT || 'Intro',
       ringRef: r.ring, dotRef: r.dot, pinRef: r.pin, trackRef: r.track, pIdx: '0' + (s.pIdx || 1), onMove: r.move, onLeave: r.leave,
       name: name, email: email, subject: subject, msg: msg,
       onName: r.name, onEmail: r.email, onSubject: r.subject, onMsg: r.msg, onSubmit: r.submit,

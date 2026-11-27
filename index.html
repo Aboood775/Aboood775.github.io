@@ -267,7 +267,8 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
 .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px) scale(1.04);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
 /* certs */
-.cimg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cimg-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.cimg-grid>*{grid-column:span 2}.cimg-grid>:nth-child(n+4){grid-column:span 3}
 .cimg{display:flex;flex-direction:column;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:all .4s cubic-bezier(.2,.8,.2,1);color:var(--txt)}
 .cimg:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--txt)}
 .cimg-media{position:relative;overflow:hidden;background:#fff;aspect-ratio:1.43}
@@ -348,6 +349,7 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
   .hero-grid,.about-grid,.cgrid2,.wk-top,.prow{grid-template-columns:minmax(0,1fr)}
   .pmedia{border-left:0;border-top:1px solid var(--line);min-height:0}
   .sgrid,.what,.cimg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cimg-grid>*,.cimg-grid>:nth-child(n+4){grid-column:auto}.cimg-grid>:last-child{grid-column:1/-1}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .h-name{font-size:62px}
   .nav-links{gap:18px}
@@ -362,6 +364,7 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
   .sec{padding:80px 0}
   .sec-title{font-size:34px}
   .sgrid,.what,.cimg-grid,.cgrid,.facts,.frow,.wk-feats{grid-template-columns:minmax(0,1fr)}
+  .cimg-grid>:last-child{grid-column:auto}
   .stats{margin-top:48px}
   .stat-v{font-size:24px}
   .wk{padding:28px 20px;border-radius:24px}
@@ -1147,16 +1150,14 @@ body{background:#04060C}
             <div class="cert-m mono">Huawei · Sep 2026</div>
           </div>
         </a>
-      </div>
-      <div class="cgrid">
-        <div class="cert rv">
-          <span class="cert-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg></span>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
+        <a class="cimg rv" href="assets/cert-nvidia-iti.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-nvidia-iti.webp" alt="ITI certificate for the NVIDIA DLI Generative AI training program" style="object-position: top;"></div>
+          <div class="cimg-body">
             <h3 class="cert-t disp">Generative AI &amp; Advanced LLM (NVIDIA DLI)</h3>
             <p class="cert-d">135 hours of NVIDIA Deep Learning Institute training on generative AI, LLMs and retrieval-augmented generation.</p>
             <div class="cert-m mono">ITI · 2025–2026</div>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>

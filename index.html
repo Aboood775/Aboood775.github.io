@@ -267,7 +267,7 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
 .chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px) scale(1.04);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
 /* certs */
-.cimg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cimg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .cimg{display:flex;flex-direction:column;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:all .4s cubic-bezier(.2,.8,.2,1);color:var(--txt)}
 .cimg:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 30px 60px rgba(0,0,0,.5);color:var(--txt)}
 .cimg-media{position:relative;overflow:hidden;background:#fff;aspect-ratio:1.43}
@@ -279,7 +279,7 @@ a{color:#E6EDF7;text-decoration:none}a:hover{color:#FFFFFF}
 .cert-t{font-size:18px;font-weight:600;line-height:1.4;margin:0}
 .cert-d{font-size:14px;color:var(--mut);line-height:1.6;margin:0}
 .cert-m{font-size:13px;color:var(--accent)}
-.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
 .cert{padding:26px;border-radius:20px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);display:flex;gap:18px;align-items:flex-start;transition:all .35s ease;position:relative;overflow:hidden}
 .cert::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.06),transparent);transform:skewX(-20deg);transition:left .7s ease}
 .cert:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
@@ -1138,6 +1138,15 @@ body{background:#04060C}
             <div class="cert-m mono">NTI · Aug 2025</div>
           </div>
         </a>
+      
+        <a class="cimg rv" href="assets/cert-huawei-ai.webp" target="_blank" rel="noopener">
+          <div class="cimg-media"><img src="assets/cert-huawei-ai.webp" alt="NTI and Huawei Egyptian Talent Academy certificate in Artificial Intelligence"></div>
+          <div class="cimg-body">
+            <h3 class="cert-t disp">Artificial Intelligence</h3>
+            <p class="cert-d">Machine learning, deep learning and neural networks, with hands-on classification models in Python.</p>
+            <div class="cert-m mono">Huawei · Sep 2026</div>
+          </div>
+        </a>
       </div>
       <div class="cgrid">
         <div class="cert rv">
@@ -1146,15 +1155,6 @@ body{background:#04060C}
             <h3 class="cert-t disp">Generative AI &amp; Advanced LLM (NVIDIA DLI)</h3>
             <p class="cert-d">135 hours of NVIDIA Deep Learning Institute training on generative AI, LLMs and retrieval-augmented generation.</p>
             <div class="cert-m mono">ITI · 2025–2026</div>
-          </div>
-        </div>
-        <div class="cert rv">
-          <span class="cert-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg></span>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <h3 class="cert-t disp">Artificial Intelligence</h3>
-            <p class="cert-d">Machine learning, deep learning and neural networks, with hands-on classification models in Python.</p>
-            <div class="cert-m mono">Huawei · Sep 2026</div>
-            <a class="cert-m mono" href="assets/cert-huawei-ai.webp" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">View certificate ↗</a>
           </div>
         </div>
       </div>
